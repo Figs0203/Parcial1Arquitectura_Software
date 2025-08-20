@@ -1,0 +1,33 @@
+<h2>Lista de Vuelos</h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Tipo</th>
+        <th>Precio</th>
+    </tr>
+    {% for vuelo in vuelos %}
+    <tr>
+        <td>{{ vuelo.id }}</td>
+        <td>
+            {% if vuelo.tipo == "Internacional" %}
+                <strong>{{ vuelo.nombre }}</strong>
+            {% else %}
+                {{ vuelo.nombre }}
+            {% endif %}
+        </td>
+        <td>{{ vuelo.tipo }}</td>
+        {% if vuelo.tipo == 'Nacional' %}
+            <td style="color: blue;">${{ vuelo.precio }}</td>
+        {% else %}
+            <td>${{ vuelo.precio }}</td>
+        {% endif %}
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a href="{% url 'inicio' %}">
+    <button>Volver al inicio</button>
+</a>

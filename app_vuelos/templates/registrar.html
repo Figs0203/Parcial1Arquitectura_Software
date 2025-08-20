@@ -1,0 +1,21 @@
+<h2>Registrar Vuelo</h2>
+<form method="post">
+    {% csrf_token %}
+    Nombre: <input type="text" name="nombre"><br><br>
+    Tipo:
+    <select name="tipo">
+        <option value="Nacional">Nacional</option>
+        <option value="Internacional">Internacional</option>
+    </select><br><br>
+    Precio: <input type="number" step="0.01" name="precio"><br><br>
+    <input type="submit" value="Registrar">
+</form>
+
+{% if mensaje %}
+<p>{{ mensaje }}</p>
+{% endif %}
+
+<br>
+<a href="{% url 'inicio' %}">
+    <button>Volver al inicio</button>
+</a>
